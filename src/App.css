@@ -72,3 +72,36 @@
     justify-content: space-around;
     margin-bottom: 10px;
 }
+
+.modal {
+    position: absolute;
+    background-color: #fff4ca;
+    border: 2px solid orange;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: row-reverse;
+    margin: 5px;
+    gap: 5px;
+}
+
+.btn {
+    padding: 5px 5px;
+    border: 2px solid orange;
+    background-color: coral;
+    cursor: pointer;
+}
+
+.modal-input {
+    margin: 5px;
+    padding: 10px;
+    border: 2px solid orange;
+}
+
+p {
+    text-align: center;
+}

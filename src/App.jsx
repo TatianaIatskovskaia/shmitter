@@ -11,19 +11,30 @@ function App() {
         name: 'Monster'
     })
 
+    const changeAvatar = url => setUser({...user, avatar: url || user.avatar});
+    const changeName = name => setUser({...user, name: name || user.name});
+
     const [stats, setStats] = useState({
         followers: 10,
         following: 100
     })
 
-    const changeAvatar = url => setUser({...user, avatar: url || user.avatar});
+    const changeStats = (f, change) => setStats(prevStats => {
+        const newStats = prevStats[f] + change;
+        return {
+            ...prevStats,
+            [f]: newStats < 0 ? 0 : newStats
+        };
+    });
 
     return (
         <div className={'app'}>
             <ShmitterContext value={{
                 user,
                 stats,
-                changeAvatar
+                changeAvatar,
+                changeName,
+                changeStats
             }}>
                 <Navigation/>
                 <Body/>
