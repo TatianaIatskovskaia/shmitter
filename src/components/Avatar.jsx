@@ -1,9 +1,11 @@
-import {useContext, useState} from "react";
-import {ShmitterContext} from "../utils/context.js";
+import {useState} from "react";
 import ModalWindow from "./ModalWindow.jsx";
+import {useDispatch, useSelector} from "react-redux";
+import {changeAvatar, changeName} from "../actions/userActions.js";
 
 const Avatar = ({size}) => {
-    const {user, changeAvatar, changeName} = useContext(ShmitterContext);
+    const {avatar, name} = useSelector(state => state.user);
+    const dispatch = useDispatch()
 
     const [modalConfig, setModalConfig] = useState({
         isVisible: false,
@@ -18,7 +20,7 @@ const Avatar = ({size}) => {
             isVisible: true,
             x: e.pageX,
             y: e.pageY,
-            tempName: user.name
+            tempName: name
         });
     };
 
@@ -26,7 +28,7 @@ const Avatar = ({size}) => {
 
     const handleSave = () => {
         if (modalConfig.tempName.trim()) {
-            changeName(modalConfig.tempName);
+            dispatch(changeName(modalConfig.tempName.trim()));
             close();
         }
     };
@@ -36,11 +38,12 @@ const Avatar = ({size}) => {
             <img
                 onClick={() => {
                     const url = prompt('Enter avatar url');
-                    changeAvatar(url);
+                    dispatch(changeAvatar(url));
                 }}
                 onContextMenu={handleRightClick}
                 className={`user-avatar ${size ?? ''}`}
-                src={user.avatar} alt={user.name}/>
+                src={avatar}
+                alt={name}/>
             {modalConfig.isVisible && (
                 <ModalWindow modalConfig={modalConfig} handleSave={handleSave} close={close} setModalConfig={setModalConfig}/>
             )}
