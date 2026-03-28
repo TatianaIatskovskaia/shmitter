@@ -1,5 +1,5 @@
-import {updateTempName} from "../actions/modalWindowActions.js";
 import {useDispatch} from "react-redux";
+import {updateTempName} from "../feachers/window/windowSlice.js";
 
 const ModalWindow = ({modalConfig, handleSave, close}) => {
 
